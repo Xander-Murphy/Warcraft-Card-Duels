@@ -527,7 +527,7 @@ Completed:
 * Dungeon selection
 * Dungeon structure
 * Unit testing
-* Generate 1–3 enemies per encounter
+* Generate 2–3 enemies per encounter
 
 ### Phase 2 — Combat
 

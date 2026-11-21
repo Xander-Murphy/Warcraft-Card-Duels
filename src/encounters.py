@@ -21,7 +21,25 @@ DEADMINES_ENCOUNTERS = {
   3: [DEFIAS_BLACKGUARD, DEFIAS_EVOKER, DEFIAS_WIZARD, DEFIAS_PIRATE, DEFIAS_TASKMASTER, DEFIAS_SQUALLSHAPER],
 }
 
+# Each dungeon ends with its boss, fought alone after the regular encounters
+BOSSES = {
+  "Ragefire Chasm": TARAGAMAN_THE_HUNGERER,
+  "Wailing Caverns": MUTANUS_THE_DEVOURER,
+  "The Deadmines": EDWIN_VANCLEEF,
+}
+
+REGULAR_ENCOUNTERS = 3
+BOSS_ENCOUNTER = REGULAR_ENCOUNTERS + 1
+
+
+def is_boss_encounter(encounter_number):
+  return encounter_number == BOSS_ENCOUNTER
+
+
 def generate_encounter(dungeon, encounter_number):
+  if is_boss_encounter(encounter_number):
+    return _spawn_boss(dungeon)
+
   match dungeon:
     case "Ragefire Chasm": encounter_pool = RAGEFIRE_ENCOUNTERS
     case "Wailing Caverns": encounter_pool = WAILING_CAVERNS_ENCOUNTERS
@@ -43,3 +61,14 @@ def generate_encounter(dungeon, encounter_number):
     enemy.behavior = roll_behavior()
 
   return spawned
+
+
+def _spawn_boss(dungeon):
+  boss = BOSSES.get(dungeon)
+
+  if boss is None:
+    return []
+
+  spawned = boss.clone()
+  spawned.behavior = roll_behavior()
+  return [spawned]

@@ -172,7 +172,10 @@ class CombatController:
     return self.describe_action(self.combat.action_for(hero))
 
   def intent_text(self, enemy):
-    return self.describe_action(self.combat.action_for(enemy))
+    """What the enemy plans to do; a boss's actions are joined with ' | '."""
+    return " | ".join(
+      self.describe_action(action) for action in self.combat.actions_for(enemy)
+    )
 
   def status_labels(self, character):
     """(label, is_harmful) for each active effect, e.g. ("Poison (2)", True).

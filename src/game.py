@@ -11,6 +11,7 @@ from hero_data import *
 from screens.combat import CombatScreen
 from screens.end_screens import GameOverScreen, GameWonScreen
 from combat import Combat
+from encounters import BOSS_ENCOUNTER
 
 
 class Game:
@@ -30,7 +31,7 @@ class Game:
     self.selected_dungeon: str | None = None
 
     self.current_encounter = 0
-    self.total_encounters = 3
+    self.total_encounters = BOSS_ENCOUNTER
     self.current_enemies = []
     self.combat = None  # the fight in progress (a Combat), if any
 

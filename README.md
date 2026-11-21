@@ -17,7 +17,7 @@ The game will allow players to:
 
 * Build a team of 3 heroes
 * Choose from a variety of heroes with different abilities
-* Fight randomly generated groups of 1–3 enemies
+* Fight randomly generated groups of 2–3 enemies
 * Progress through increasingly difficult encounters
 * Face powerful boss enemies
 

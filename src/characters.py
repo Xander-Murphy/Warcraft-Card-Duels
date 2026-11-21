@@ -41,6 +41,8 @@ class Character(Prototype):
       # Available at all times, whatever the abilities' cooldowns
       self.basic_attack = BASIC_ATTACK.clone()
       self.active_effects = []
+      # How many actions this character takes each round (bosses take more)
+      self.actions_per_round = 1
 
   def is_alive(self):
      return self.health > 0

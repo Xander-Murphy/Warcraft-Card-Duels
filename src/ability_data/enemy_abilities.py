@@ -486,3 +486,96 @@ SHADOW_WORD_PAIN = Ability(
   SpellSchool.SHADOW,
   effects=[DamageEffect(), ApplyStatusEffect(fx.AGONY)]
 )
+
+
+# --- Bosses (week 13) ---------------------------------------------------------
+
+UPPERCUT = Ability(
+  'Uppercut',
+  'A massive uppercut on one hero',
+  26,
+  2,
+  TargetType.SINGLE_ENEMY,
+  SpellSchool.PHYSICAL,
+  effects=[DamageEffect()]
+)
+
+FIRE_NOVA = Ability(
+  'Fire Nova',
+  'Engulfs the whole party in fire, leaving burns',
+  11,
+  3,
+  TargetType.ALL_ENEMIES,
+  SpellSchool.FIRE,
+  effects=[DamageEffect(), ApplyStatusEffect(fx.BURN)]
+)
+
+HUNGERING_BITE = Ability(
+  'Hungering Bite',
+  'Tears into one hero, leaving them bleeding',
+  14,
+  3,
+  TargetType.SINGLE_ENEMY,
+  SpellSchool.PHYSICAL,
+  effects=[DamageEffect(), ApplyStatusEffect(fx.BLEED)]
+)
+
+DEVOUR = Ability(
+  'Devour',
+  'Bites down on one hero',
+  26,
+  2,
+  TargetType.SINGLE_ENEMY,
+  SpellSchool.PHYSICAL,
+  effects=[DamageEffect()]
+)
+
+THUNDERCRACK = Ability(
+  'Thundercrack',
+  'Shocks the whole party, slowing them',
+  11,
+  3,
+  TargetType.ALL_ENEMIES,
+  SpellSchool.NATURE,
+  effects=[DamageEffect(), ApplyStatusEffect(fx.ENTANGLED)]
+)
+
+NARALEXS_NIGHTMARE = Ability(
+  "Naralex's Nightmare",
+  'Fills one hero with nightmares that hurt over time',
+  8,
+  3,
+  TargetType.SINGLE_ENEMY,
+  SpellSchool.SHADOW,
+  effects=[DamageEffect(), ApplyStatusEffect(fx.AGONY)]
+)
+
+CLEAVE_THROUGH = Ability(
+  'Cleave Through',
+  'A brutal strike on one hero',
+  29,
+  2,
+  TargetType.SINGLE_ENEMY,
+  SpellSchool.PHYSICAL,
+  effects=[DamageEffect()]
+)
+
+BLADE_FLURRY = Ability(
+  'Blade Flurry',
+  'Slashes the whole party',
+  12,
+  3,
+  TargetType.ALL_ENEMIES,
+  SpellSchool.PHYSICAL,
+  effects=[DamageEffect()]
+)
+
+MORTAL_WOUND = Ability(
+  'Mortal Wound',
+  'Wounds one hero, making them bleed and breaking their armor',
+  14,
+  4,
+  TargetType.SINGLE_ENEMY,
+  SpellSchool.PHYSICAL,
+  effects=[DamageEffect(), ApplyStatusEffect(fx.BLEED), ApplyStatusEffect(fx.ARMOR_BREAK)]
+)

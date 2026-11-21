@@ -49,13 +49,17 @@ class TestClearingADungeon(DungeonRunTestCase):
     self.press(pygame.K_RETURN)  # choose the dungeon
     self.assertEqual(self.game.state, GameState.DUNGEON)
 
-    for expected_progress in (1, 2):
+    for expected_progress in (1, 2, 3):
       self.start_fight()
       self.finish_fight(heroes_win=True)
       self.assertEqual(self.game.state, GameState.DUNGEON)
       self.assertEqual(self.game.current_encounter, expected_progress)
 
+    # The fourth fight is the boss, alone
     self.start_fight()
+    self.assertEqual(
+      [enemy.name for enemy in self.game.current_enemies], ["Mutanus the Devourer"]
+    )
     self.finish_fight(heroes_win=True)
     self.assertEqual(self.game.state, GameState.GAME_WON)
 
@@ -64,7 +68,7 @@ class TestClearingADungeon(DungeonRunTestCase):
 
   def test_a_second_run_starts_from_the_first_encounter_with_a_healthy_party(self):
     self.press(pygame.K_RETURN)
-    for _ in range(3):
+    for _ in range(4):
       self.start_fight()
       self.finish_fight(heroes_win=True)
     self.press(pygame.K_RETURN)  # back to dungeon selection

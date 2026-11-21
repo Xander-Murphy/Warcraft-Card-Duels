@@ -60,7 +60,7 @@ class TestDungeonScreen(PartyStatusTestCase):
     shown = self.drawn_text(DungeonScreen())
     koryne = self.game.party[0]
 
-    self.assertIn("Encounter 2 / 3", shown)
+    self.assertIn("Encounter 2 / 4", shown)
     self.assertIn(f"Koryne - HP {koryne.health}/75", shown)
     self.assertIn("Scatter - HP 95/95", shown)
     self.assertIn("Braeks - Defeated", shown)

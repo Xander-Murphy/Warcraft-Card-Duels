@@ -55,7 +55,7 @@ Turn-based combat between a player's team and enemies
 Fight waves of enemies before a boss encounter
 
 ## Requirements
-- Each wave of enemies has 1-3 random mobs
+- Each wave of enemies has 2-3 random mobs
 - Enemies have different types and behaviors
 - Scaling difficulty as game progresses
 - Provide clear victory conditions

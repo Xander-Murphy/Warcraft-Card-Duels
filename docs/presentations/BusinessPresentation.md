@@ -244,7 +244,7 @@ A Python/Pygame turn-based RPG where players build a team of three heroes and fi
 
 | Phase | Status | Scope |
 |---|---|---|
-| 1. Foundation | **Done** | Game loop, states, menus, heroes, enemies, abilities, team and dungeon selection, 1–3 enemies per encounter |
+| 1. Foundation | **Done** | Game loop, states, menus, heroes, enemies, abilities, team and dungeon selection, 2–3 enemies per encounter |
 | 2. Combat | Next | Turn order, actions, targets, damage, enemy turns, win/lose |
 | 3. Progression | Planned | Enemy behaviors, difficulty scaling, bosses, full gameplay loop |
 | 4. Content & Polish | Planned | More heroes and abilities, balancing, UI, assets, retention features, testing |

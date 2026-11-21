@@ -1,10 +1,10 @@
 import pygame
 
 from states import GameState
-from lib.colors import WHITE, GOLD, GRAY
+from lib.colors import WHITE, GOLD, GRAY, RED
 from .base import Screen
 from .widgets import draw_status_lines, draw_text
-from encounters import generate_encounter
+from encounters import BOSSES, generate_encounter, is_boss_encounter
 
 
 class DungeonScreen(Screen):
@@ -24,19 +24,25 @@ class DungeonScreen(Screen):
     info_font = pygame.font.Font(None, 28)
 
     draw_text(screen, title_font, game.selected_dungeon, WHITE, (500, 80))
-    draw_text(
-      screen, text_font,
-      f"Encounter {game.current_encounter + 1} / {game.total_encounters}",
-      GOLD, (500, 150)
-    )
+    next_encounter = game.current_encounter + 1
+    boss_next = is_boss_encounter(next_encounter)
+
+    progress = f"Encounter {next_encounter} / {game.total_encounters}"
+    if boss_next:
+      progress += " - Boss"
+    draw_text(screen, text_font, progress, GOLD, (500, 150))
 
     # Damage carries over between fights, so show where the party stands
     draw_text(screen, info_font, "Your Party", GRAY, (500, 230))
     draw_status_lines(screen, text_font, game.party, top=270, spacing=45)
 
-    draw_text(
-      screen, text_font, "A group of enemies awaits...", WHITE, (500, 450)
-    )
+    if boss_next and game.selected_dungeon in BOSSES:
+      boss = BOSSES[game.selected_dungeon]
+      draw_text(screen, text_font, f"{boss.name} awaits...", RED, (500, 450))
+    else:
+      draw_text(
+        screen, text_font, "A group of enemies awaits...", WHITE, (500, 450)
+      )
     draw_text(
       screen, info_font, "Enter: Begin Encounter | Escape: Back", GRAY, (500, 620)
     )

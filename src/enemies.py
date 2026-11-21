@@ -13,7 +13,8 @@ class Enemy(Character):
       resistances = None,
       abilities = None,
       behavior = None,
-      basic_attack = None
+      basic_attack = None,
+      actions_per_round = 1
     ):
     super().__init__(
       name,
@@ -34,3 +35,8 @@ class Enemy(Character):
     # A custom basic attack (for bosses, say) replaces the default one
     if basic_attack is not None:
       self.basic_attack = basic_attack
+
+    self.actions_per_round = actions_per_round
+
+  def is_boss(self):
+    return self.actions_per_round > 1

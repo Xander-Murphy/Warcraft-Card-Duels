@@ -54,13 +54,17 @@ class Combat:
 
   # --- Planning the round -------------------------------------------------
 
-  def action_for(self, actor):
-    """The action `actor` has queued this round, or None."""
-    for action in self.combat_round.action_queue.actions:
-      if action.actor is actor:
-        return action
+  def actions_for(self, actor):
+    """Every action `actor` has queued this round, in queue order."""
+    return [
+      action for action in self.combat_round.action_queue.actions
+      if action.actor is actor
+    ]
 
-    return None
+  def action_for(self, actor):
+    """The first action `actor` has queued this round, or None."""
+    actions = self.actions_for(actor)
+    return actions[0] if actions else None
 
   def heroes_awaiting_orders(self):
     return [
@@ -73,7 +77,17 @@ class Combat:
     return not self.is_over() and not self.heroes_awaiting_orders()
 
   def can_queue(self, actor, ability):
-    return self._can_act(actor, ability) and self.action_for(actor) is None
+    queued = self.actions_for(actor)
+
+    return (
+      self._can_act(actor, ability)
+      and len(queued) < actor.actions_per_round
+      and not self._already_queued(ability, queued)
+    )
+
+  def _already_queued(self, ability, queued):
+    """An ability with a cooldown can only be queued once per round."""
+    return ability.cooldown > 0 and any(a.ability is ability for a in queued)
 
   def _can_act(self, actor, ability):
     # can_use covers ownership and cooldown (the basic attack is always usable)
@@ -134,16 +148,41 @@ class Combat:
     planned = []
 
     for enemy in self.living_enemies():
-      if self.action_for(enemy) is not None:
-        continue
+      for _ in range(enemy.actions_per_round - len(self.actions_for(enemy))):
+        action = self._plan_one(enemy)
 
-      choice = enemy.behavior.choose_action(enemy, self.battlefield)
-      action = self.add_action(choice) if choice is not None else None
+        if action is None:
+          break
 
-      if action is not None:
         planned.append(action)
 
     return planned
+
+  def _plan_one(self, enemy):
+    """Ask the enemy's behavior for one more action and queue it.
+
+    A boss's behavior may pick an ability it already queued this round; it
+    then uses its basic attack on the hero it was going after instead.
+    """
+    choice = enemy.behavior.choose_action(enemy, self.battlefield)
+
+    if choice is None:
+      return None
+
+    action = self.add_action(choice)
+    if action is not None or not self._already_queued(
+      choice.ability, self.actions_for(enemy)
+    ):
+      return action
+
+    target = next(
+      (t for t in choice.targets if self._is_hero(t) and t.is_alive()),
+      None,
+    )
+    if target is None:
+      return None
+
+    return self.queue_action(enemy, enemy.basic_attack, [target])
 
   def _is_hero(self, actor):
     return any(actor is hero for hero in self.heroes)
