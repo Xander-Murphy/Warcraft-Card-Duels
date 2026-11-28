@@ -3,6 +3,7 @@ import pygame
 from states import GameState
 from lib.colors import WHITE, GOLD, GREEN, GRAY
 from .base import Screen
+from encounters import DUNGEON_TIERS
 
 
 class DungeonSelectionScreen(Screen):
@@ -48,7 +49,8 @@ class DungeonSelectionScreen(Screen):
         dungeon_color = WHITE
 
       dungeon_text = dungeon_font.render(
-        f"{index + 1}. {dungeon}", True, dungeon_color
+        f"{index + 1}. {dungeon} ({DUNGEON_TIERS.get(dungeon, '?')})",
+        True, dungeon_color
       )
       dungeon_rect = dungeon_text.get_rect(center=(500, 220 + index * 80))
       screen.blit(dungeon_text, dungeon_rect)

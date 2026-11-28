@@ -28,6 +28,18 @@ BOSSES = {
   "The Deadmines": EDWIN_VANCLEEF,
 }
 
+# How hard each dungeon is, shown on dungeon selection. The enemy stats
+# already follow this order; a test keeps it that way.
+DUNGEON_TIERS = {
+  "Ragefire Chasm": "Easy",
+  "Wailing Caverns": "Medium",
+  "The Deadmines": "Hard",
+}
+
+# Regular enemies get this much more health and attack per encounter after
+# the first (encounter 2: +10%, encounter 3: +20%). Bosses are not scaled.
+SCALING_PER_ENCOUNTER = 0.10
+
 REGULAR_ENCOUNTERS = 3
 BOSS_ENCOUNTER = REGULAR_ENCOUNTERS + 1
 
@@ -59,8 +71,22 @@ def generate_encounter(dungeon, encounter_number):
   spawned = [enemy.clone() for enemy in random.choices(enemies, k=enemy_count)]
   for enemy in spawned:
     enemy.behavior = roll_behavior()
+    scale_for_encounter(enemy, encounter_number)
 
   return spawned
+
+
+def scaling_for(encounter_number):
+  """The stat multiplier for a regular encounter: 1.0, 1.1, 1.2, ..."""
+  return 1 + SCALING_PER_ENCOUNTER * (encounter_number - 1)
+
+
+def scale_for_encounter(enemy, encounter_number):
+  """Raise a spawned enemy's health and attack for later encounters."""
+  multiplier = scaling_for(encounter_number)
+  enemy.max_health = round(enemy.max_health * multiplier)
+  enemy.health = enemy.max_health
+  enemy.attack = round(enemy.attack * multiplier)
 
 
 def _spawn_boss(dungeon):
