@@ -35,7 +35,7 @@ class TestBossData(unittest.TestCase):
         self.assertEqual(boss.character_class, "Boss")
 
   def test_boss_health_rises_with_the_dungeon_tier(self):
-    self.assertEqual([b.max_health for b in ALL_BOSSES], [255, 300, 353])
+    self.assertEqual([b.max_health for b in ALL_BOSSES], [220, 300, 353])
 
   def test_regular_enemies_and_heroes_still_act_once(self):
     from enemy_data import DEFIAS_MINER

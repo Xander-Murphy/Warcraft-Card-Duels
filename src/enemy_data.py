@@ -21,7 +21,7 @@ SEARING_BLADE_CULTIST = Enemy("Searing Blade Cultist", "Physical", 50, 13, 1, 6,
 SEARING_BLADE_WARLOCK = Enemy("Searing Blade Warlock", "Caster", 44, 16, 0, 7, abilities=[IMMOLATE, CURSE_OF_AGONY])
 SEARING_BLADE_ENFORCER = Enemy("Searing Blade Enforcer", "Physical", 60, 11, 3, 5, abilities=[SHIELD_SLAM, CLEAVE])
  
-TARAGAMAN_THE_HUNGERER = Enemy("Taragaman the Hungerer", "Boss", 255, 16, 3, 5, abilities=[UPPERCUT, FIRE_NOVA, HUNGERING_BITE])
+TARAGAMAN_THE_HUNGERER = Enemy("Taragaman the Hungerer", "Boss", 220, 16, 3, 5, abilities=[UPPERCUT, FIRE_NOVA, HUNGERING_BITE])
  
 ### Wailing Caverns
  
