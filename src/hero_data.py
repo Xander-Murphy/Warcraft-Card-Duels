@@ -9,7 +9,7 @@ These are prototypes: never mutate them. Use .clone() to get a copy to play with
 '''
 
 KORYNE = Hero("Koryne", "Mage", "Arcane", 75, 26, 0, 7, resistances={SpellSchool.ARCANE: 15}, abilities=[ARCANE_BLAST, ARCANE_EXPLOSION, ARCANE_BARRIER, ARCANE_MISSILES])
-GENJO = Hero("Genjo", "Rogue", "Subtlety", 85, 23, 1, 9, abilities=[BACKSTAB, EVASION, CLOAK_OF_SHADOWS, RUPTURE])
+GENJO = Hero("Genjo", "Rogue", "Subtlety", 85, 23, 1, 9, abilities=[BACKSTAB, EVASION, EVISCERATE, RUPTURE])
 SCATTER = Hero("Scatter", "Hunter", "Survival", 95, 21, 2, 7, abilities=[SERPENT_STING, MULTI_SHOT, SURVIVAL_INSTINCTS, AIMED_SHOT])
 BRAEKS = Hero("Braeks", "Warrior", "Fury", 115, 19, 3, 5, abilities=[HEROIC_STRIKE, BERSERKER_RAGE, WHIRLWIND, SUNDER_ARMOR])
 LIORA = Hero("Liora", "Priest", "Holy", 80, 18, 0, 6, abilities=[FLASH_HEAL, PRAYER_OF_HEALING, SMITE])

@@ -1,6 +1,7 @@
 import unittest
 
 import effects_data as fx
+from ability_data.hero_abilities import CLOAK_OF_SHADOWS
 from characters import Character
 from combat import Combat
 from hero_data import GENJO
@@ -14,7 +15,9 @@ class TestCloakInCombat(unittest.TestCase):
     genjo.add_effect(fx.CORRUPTION.clone())
     dummy = Character("Dummy", "Test", 1_000, 0, 0, 1)
     combat = Combat([genjo], [dummy])
-    cloak = next(a for a in genjo.abilities if a.name == "Cloak of Shadows")
+    # No hero has Cloak of Shadows right now, so Genjo is given a copy
+    cloak = CLOAK_OF_SHADOWS.clone()
+    genjo.abilities.append(cloak)
 
     combat.queue_action(genjo, cloak, [genjo])
     combat.queue_action(dummy, dummy.basic_attack, [genjo])

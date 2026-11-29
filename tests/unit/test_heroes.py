@@ -72,7 +72,7 @@ class TestHeroes(unittest.TestCase):
 
     self.assertIn("Backstab", ability_names)
     self.assertIn("Evasion", ability_names)
-    self.assertIn("Cloak of Shadows", ability_names)
+    self.assertIn("Eviscerate", ability_names)
 
   def test_scatter_abilities(self):
     ability_names = [ability.name for ability in SCATTER.abilities]

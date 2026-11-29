@@ -1,5 +1,6 @@
 import unittest
 
+from ability_data.hero_abilities import CLOAK_OF_SHADOWS
 from ability_effects import DispelEffect
 import effects_data as fx
 from hero_data import GENJO
@@ -7,7 +8,8 @@ from lib.types import EffectCategory, SpellSchool
 
 
 def cloak_of(genjo):
-  return next(a for a in genjo.abilities if a.name == "Cloak of Shadows")
+  # No hero has Cloak of Shadows right now, so the tests use a copy of it
+  return CLOAK_OF_SHADOWS.clone()
 
 
 def names(character):

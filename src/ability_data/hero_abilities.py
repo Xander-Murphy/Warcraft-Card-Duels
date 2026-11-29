@@ -59,7 +59,8 @@ EVASION = Ability(
 )
 
 # Cloak removes harmful magic, curses and poisons, but not physical effects
-# such as Bleed or Armor Break
+# such as Bleed or Armor Break. No hero uses it right now (Genjo traded it
+# for Eviscerate); it stays available for future heroes.
 CLOAK_OF_SHADOWS = Ability(
   "Cloak of Shadows",
   "Become immune to magical damage and remove magical effects and poisons",
@@ -142,7 +143,7 @@ FLASH_HEAL = Ability(
   "Flash Heal",
   "Heals one ally",
   30,
-  1,
+  2,
   TargetType.SINGLE_ALLY,
   SpellSchool.HOLY,
   effects=[HealEffect()]
@@ -203,7 +204,7 @@ DEVOTION_AURA = Ability(
 SHADOW_BOLT = Ability(
   "Shadow Bolt",
   "Deals shadow damage to one enemy",
-  26,
+  30,
   1,
   TargetType.SINGLE_ENEMY,
   SpellSchool.SHADOW,
@@ -213,7 +214,7 @@ SHADOW_BOLT = Ability(
 CORRUPTION = Ability(
   "Corruption",
   "Deals shadow damage to one enemy every round for 4 rounds",
-  12,
+  14,
   3,
   TargetType.SINGLE_ENEMY,
   SpellSchool.SHADOW,
@@ -301,4 +302,14 @@ SUNDER_ARMOR = Ability(
   TargetType.SINGLE_ENEMY,
   SpellSchool.PHYSICAL,
   effects=[DamageEffect(), ApplyStatusEffect(fx.ARMOR_BREAK)]
+)
+
+EVISCERATE = Ability(
+  "Eviscerate",
+  "A brutal finishing strike on one enemy",
+  36,
+  3,
+  TargetType.SINGLE_ENEMY,
+  SpellSchool.PHYSICAL,
+  effects=[DamageEffect()]
 )

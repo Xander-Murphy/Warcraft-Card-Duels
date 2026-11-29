@@ -110,7 +110,7 @@ class TestWarlock(unittest.TestCase):
     target = dummy()
     cast(VESK.clone(), "Corruption", [target])
 
-    self.assertEqual(tick(target, 4), 48)
+    self.assertEqual(tick(target, 4), 56)
     self.assertEqual(tick(target, 1), 0)
 
   def test_curse_of_weakness_lowers_attack(self):

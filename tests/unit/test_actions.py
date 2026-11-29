@@ -89,7 +89,7 @@ class TestActionExecution(unittest.TestCase):
 
   def test_cloak_of_shadows_blocks_magic_but_not_physical(self):
     genjo = GENJO.clone()
-    Action(genjo, genjo.abilities[2], [genjo]).execute()
+    Action(genjo, CLOAK_OF_SHADOWS.clone(), [genjo]).execute()
 
     self.assertEqual(genjo.take_damage(30, SpellSchool.ARCANE), 0)
     self.assertGreater(genjo.take_damage(30, SpellSchool.PHYSICAL), 0)

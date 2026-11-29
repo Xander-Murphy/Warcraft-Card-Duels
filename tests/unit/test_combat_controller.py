@@ -402,7 +402,7 @@ class TestResolving(unittest.TestCase):
     sturdy_enemy.health = sturdy_enemy.max_health = 100_000
     controller, _, _ = make_controller(enemies=[sturdy_enemy], heroes=[genjo])
 
-    for ability_index in (1, 2, 0):  # Evasion, Cloak of Shadows, Backstab
+    for ability_index in (1, 2, 0):  # Evasion, Eviscerate, Backstab
       choose(controller, 0, ability_index)
       controller.confirm()
       if isinstance(controller.state, TargetSelection):

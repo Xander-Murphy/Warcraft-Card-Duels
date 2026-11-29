@@ -97,7 +97,7 @@ CORRUPTION = StatusEffect(
   "Corruption",
   EffectType.DAMAGE_OVER_TIME,
   EffectCategory.CURSE,
-  12,
+  14,
   4,
   damage_school=SpellSchool.SHADOW
 )
