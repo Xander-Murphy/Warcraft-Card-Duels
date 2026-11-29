@@ -68,7 +68,12 @@ class TestDungeonScreen(PartyStatusTestCase):
   def test_mentions_the_recovery_after_a_win(self):
     self.game.last_recovery = {"Koryne": 19}
 
-    self.assertIn("Your party recovered 25% health", self.drawn_text(DungeonScreen()))
+    self.assertIn("Your party recovered 30% health", self.drawn_text(DungeonScreen()))
+
+  def test_names_the_heroes_who_got_back_up(self):
+    self.game.last_revived = ["Braeks"]
+
+    self.assertIn("Braeks got back up for the boss", self.drawn_text(DungeonScreen()))
 
   def test_says_nothing_about_recovery_before_the_first_fight(self):
     self.game.current_encounter = 0

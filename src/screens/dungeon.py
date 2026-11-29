@@ -45,12 +45,19 @@ class DungeonScreen(Screen):
         GREEN, (500, 405)
       )
 
+    if game.last_revived:
+      draw_text(
+        screen, info_font,
+        f"{', '.join(game.last_revived)} got back up for the boss",
+        GREEN, (500, 435)
+      )
+
     if boss_next and game.selected_dungeon in BOSSES:
       boss = BOSSES[game.selected_dungeon]
-      draw_text(screen, text_font, f"{boss.name} awaits...", RED, (500, 450))
+      draw_text(screen, text_font, f"{boss.name} awaits...", RED, (500, 480))
     else:
       draw_text(
-        screen, text_font, "A group of enemies awaits...", WHITE, (500, 450)
+        screen, text_font, "A group of enemies awaits...", WHITE, (500, 480)
       )
     draw_text(
       screen, info_font, "Enter: Begin Encounter | Escape: Back", GRAY, (500, 620)

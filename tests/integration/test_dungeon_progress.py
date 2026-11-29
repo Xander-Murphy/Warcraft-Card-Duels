@@ -57,15 +57,15 @@ class TestFinishCombat(unittest.TestCase):
     self.assertGreater(self.game.party[1].abilities[0].current_cooldown, 0)
     self.assertFalse(self.game.party[2].is_alive())
 
-  def test_survivors_recover_a_quarter_of_their_health_after_a_win(self):
+  def test_survivors_recover_thirty_percent_of_their_health_after_a_win(self):
     koryne = self.game.party[0]
     koryne.take_damage(60)  # 75 max, so 15 left after defense
     hurt = koryne.health
 
     self.game.finish_combat(True)
 
-    self.assertEqual(koryne.health, hurt + round(75 * 0.25))
-    self.assertEqual(self.game.last_recovery["Koryne"], round(75 * 0.25))
+    self.assertEqual(koryne.health, hurt + round(75 * 0.30))
+    self.assertEqual(self.game.last_recovery["Koryne"], round(75 * 0.30))
 
   def test_recovery_never_goes_past_max_health(self):
     scratched = self.game.party[1]
@@ -75,6 +75,34 @@ class TestFinishCombat(unittest.TestCase):
 
     self.assertEqual(scratched.health, scratched.max_health)
 
+  def test_defeated_heroes_get_back_up_right_before_the_boss(self):
+    braeks = self.game.party[2]
+    braeks.take_damage(10_000)
+    self.game.current_encounter = 2  # winning encounter 3; the boss is next
+
+    self.game.finish_combat(True)
+
+    self.assertTrue(braeks.is_alive())
+    self.assertEqual(braeks.health, round(115 * 0.15))
+    self.assertEqual(self.game.last_revived, ["Braeks"])
+    self.assertNotIn("Braeks", self.game.last_recovery)  # revived, not healed
+
+  def test_a_revived_hero_has_second_wind_for_one_round(self):
+    from effects_data import POISON
+    from lib.types import SpellSchool
+
+    braeks = self.game.party[2]
+    braeks.add_effect(POISON.clone())
+    braeks.take_damage(10_000)
+    self.game.current_encounter = 2
+
+    self.game.finish_combat(True)
+
+    self.assertEqual([e.name for e in braeks.active_effects], ["Second Wind"])
+    self.assertEqual(braeks.get_resistance(SpellSchool.PHYSICAL), 30)
+    braeks.end_round()
+    self.assertEqual(braeks.get_resistance(SpellSchool.PHYSICAL), 0)
+
   def test_defeated_heroes_do_not_recover(self):
     braeks = self.game.party[2]
     braeks.take_damage(10_000)
@@ -83,6 +111,7 @@ class TestFinishCombat(unittest.TestCase):
 
     self.assertFalse(braeks.is_alive())
     self.assertNotIn("Braeks", self.game.last_recovery)
+    self.assertEqual(self.game.last_revived, [])  # only before the boss
 
   def test_no_recovery_after_a_loss_or_the_final_win(self):
     koryne = self.game.party[0]

@@ -12,7 +12,8 @@ from screens.combat import CombatScreen
 from screens.end_screens import GameOverScreen, GameWonScreen
 from combat import Combat
 from encounters import BOSS_ENCOUNTER
-from lib.balance import RECOVERY_BETWEEN_FIGHTS
+from effects_data import SECOND_WIND
+from lib.balance import RECOVERY_BETWEEN_FIGHTS, REVIVE_BEFORE_BOSS
 
 
 class Game:
@@ -55,7 +56,9 @@ class Game:
     self.current_encounter = 0
     self.current_enemies = []
     self.last_recovery = {}
+    self.last_revived = []
     self.last_recovery = {}  # hero name -> health recovered after the last fight
+    self.last_revived = []  # names of heroes revived before the boss
 
   def start_combat(self):
     """Begin a fight between the party and the current encounter's enemies."""
@@ -87,12 +90,27 @@ class Game:
       self.state = GameState.DUNGEON
 
   def recover_party(self):
-    """Surviving heroes regain part of their max health between fights."""
+    """Surviving heroes regain part of their max health between fights.
+
+    Right before the boss, defeated heroes also get back up (see
+    revive_for_boss). Survivors heal first, so the revived aren't counted.
+    """
     self.last_recovery = {
       hero.name: hero.heal(round(hero.max_health * RECOVERY_BETWEEN_FIGHTS))
       for hero in self.party
       if hero.is_alive()
     }
+    self.last_revived = []
+
+    if self.current_encounter + 1 == BOSS_ENCOUNTER:
+      self.revive_for_boss()
+
+  def revive_for_boss(self):
+    """Defeated heroes return with a little health and a Second Wind."""
+    for hero in self.party:
+      if hero.revive(round(hero.max_health * REVIVE_BEFORE_BOSS)):
+        hero.add_effect(SECOND_WIND.clone())
+        self.last_revived.append(hero.name)
 
   def handle_events(self):
     for event in pygame.event.get():

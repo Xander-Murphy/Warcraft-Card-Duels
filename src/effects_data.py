@@ -212,3 +212,16 @@ HAMSTRUNG = StatusEffect(
   2,
   stat=Stat.SPEED
 )
+
+
+# Given to a hero revived before the boss: less damage from everything for
+# their first round back, so they aren't knocked straight down again
+SECOND_WIND = StatusEffect(
+  "Second Wind",
+  EffectType.BUFF,
+  EffectCategory.MAGICAL,
+  30,
+  1,
+  list(SpellSchool),
+  Stat.RESISTANCE
+)

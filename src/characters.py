@@ -114,6 +114,16 @@ class Character(Prototype):
     self.health += restored
     return restored
 
+  def revive(self, health):
+    """Bring a defeated character back with `health` and a clean slate of
+    effects. Does nothing to a living character. Returns True if revived."""
+    if self.is_alive():
+      return False
+
+    self.active_effects = []
+    self.health = max(1, min(health, self.max_health))
+    return True
+
   def add_effect(self, effect):
     # Re-applying an effect refreshes it rather than stacking a duplicate.
     self.active_effects = [
