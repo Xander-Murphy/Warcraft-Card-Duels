@@ -6,7 +6,8 @@ This houses all enemy data, comment above says the dungeon they are for
 NAME = Enemy("Name", "Class", Health, Attack, Defense, Speed)
 
 These are prototypes: never mutate them. Use .clone() to get a copy to play with.
-Bosses act twice a round (actions_per_round=2) and fight alone as the last encounter.
+Bosses fight alone as the last encounter. An enemy can be given
+actions_per_round=2 to act twice a round; no boss uses that right now.
 '''
 ### Ragefire Chasm
  
@@ -20,7 +21,7 @@ SEARING_BLADE_CULTIST = Enemy("Searing Blade Cultist", "Physical", 50, 13, 1, 6,
 SEARING_BLADE_WARLOCK = Enemy("Searing Blade Warlock", "Caster", 44, 16, 0, 7, abilities=[IMMOLATE, CURSE_OF_AGONY])
 SEARING_BLADE_ENFORCER = Enemy("Searing Blade Enforcer", "Physical", 60, 11, 3, 5, abilities=[SHIELD_SLAM, CLEAVE])
  
-TARAGAMAN_THE_HUNGERER = Enemy("Taragaman the Hungerer", "Boss", 255, 16, 3, 5, abilities=[UPPERCUT, FIRE_NOVA, HUNGERING_BITE], actions_per_round=2)
+TARAGAMAN_THE_HUNGERER = Enemy("Taragaman the Hungerer", "Boss", 255, 16, 3, 5, abilities=[UPPERCUT, FIRE_NOVA, HUNGERING_BITE])
  
 ### Wailing Caverns
  
@@ -33,7 +34,7 @@ DEVIATE_LASHER = Enemy("Deviate Lasher", "Physical", 44, 11, 0, 5, abilities=[LA
  
 DRUID_OF_THE_FANG = Enemy("Druid of the Fang", "Caster", 60, 15, 2, 6, abilities=[FANG_MOONFIRE, ENTANGLING_ROOTS])
  
-MUTANUS_THE_DEVOURER = Enemy("Mutanus the Devourer", "Boss", 300, 18, 4, 5, abilities=[DEVOUR, THUNDERCRACK, NARALEXS_NIGHTMARE], actions_per_round=2)
+MUTANUS_THE_DEVOURER = Enemy("Mutanus the Devourer", "Boss", 300, 18, 4, 5, abilities=[DEVOUR, THUNDERCRACK, NARALEXS_NIGHTMARE])
  
 ### The Deadmines
  
@@ -51,4 +52,4 @@ DEFIAS_SQUALLSHAPER = Enemy("Defias Squallshaper", "Caster", 54, 21, 1, 7, abili
 DEFIAS_WIZARD = Enemy("Defias Wizard", "Caster", 52, 19, 1, 7, abilities=[FIREBALL, MANA_BURN])
 DEFIAS_EVOKER = Enemy("Defias Evoker", "Caster", 50, 18, 0, 7, abilities=[FIRE_BLAST, SHADOW_WORD_PAIN])
  
-EDWIN_VANCLEEF = Enemy("Edwin VanCleef", "Boss", 353, 21, 4, 6, abilities=[CLEAVE_THROUGH, BLADE_FLURRY, MORTAL_WOUND], actions_per_round=2)
+EDWIN_VANCLEEF = Enemy("Edwin VanCleef", "Boss", 353, 21, 4, 6, abilities=[CLEAVE_THROUGH, BLADE_FLURRY, MORTAL_WOUND])

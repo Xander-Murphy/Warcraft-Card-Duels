@@ -68,8 +68,19 @@ class TestBossBalance(unittest.TestCase):
       with self.subTest(dungeon=dungeon):
         self.assertGreater(self.win_rate(dungeon), 0.5)
 
-  def test_vancleef_is_the_hardest_boss(self):
-    self.assertLess(self.win_rate("The Deadmines"), self.win_rate("Ragefire Chasm"))
+  def damage_to_party(self, dungeon):
+    fights = [play_boss(dungeon, p, s) for p in self.PARTIES for s in range(10)]
+    return sum(
+      hero.max_health - hero.health for c in fights for hero in c.heroes
+    ) / len(fights)
+
+  def test_bosses_hurt_more_from_easy_to_hard(self):
+    damage = [
+      self.damage_to_party(d)
+      for d in ("Ragefire Chasm", "Wailing Caverns", "The Deadmines")
+    ]
+
+    self.assertEqual(damage, sorted(damage))
 
   def test_boss_fights_last_several_rounds(self):
     combat = play_boss("The Deadmines", [KORYNE, GENJO, BRAEKS], 0)
@@ -117,9 +128,13 @@ class TestBossOnScreen(unittest.TestCase):
   def test_regular_encounters_are_not_labelled_boss(self):
     self.assertIn("Encounter 1 / 4", self.drawn())
 
-  def test_both_boss_intents_are_shown(self):
+  def test_both_intents_are_shown_for_an_enemy_that_acts_twice(self):
+    # No boss acts twice right now, but the screen still supports it
     random.seed(1)
-    combat = Combat([h.clone() for h in (KORYNE, GENJO)], generate_encounter("The Deadmines", 4))
+    boss = generate_encounter("The Deadmines", 4)[0]
+    boss.actions_per_round = 2
+    combat = Combat([h.clone() for h in (KORYNE, GENJO)], [boss])
+    combat.plan_enemy_actions()
     controller = CombatController(combat)
 
     intent = controller.intent_text(combat.enemies[0])

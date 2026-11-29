@@ -16,18 +16,21 @@ def hero(name="Hero"):
 
 
 def boss_fight(boss=EDWIN_VANCLEEF, seed=0, heroes=None):
+  """A fight against a copy of `boss` that has been given two actions a
+  round. No boss uses two actions right now, but the rules still support it."""
   spawned = boss.clone()
+  spawned.actions_per_round = 2
   spawned.behavior = RandomBehavior(random.Random(seed))
   return Combat(heroes or [hero("A"), hero("B")], [spawned]), spawned
 
 
 class TestBossData(unittest.TestCase):
 
-  def test_each_boss_has_three_abilities_and_two_actions(self):
+  def test_each_boss_has_three_abilities_and_acts_once(self):
     for boss in ALL_BOSSES:
       with self.subTest(boss=boss.name):
         self.assertEqual(len(boss.abilities), 3)
-        self.assertEqual(boss.actions_per_round, 2)
+        self.assertEqual(boss.actions_per_round, 1)
         self.assertTrue(boss.is_boss())
         self.assertEqual(boss.character_class, "Boss")
 
@@ -56,7 +59,7 @@ class TestBossEncounter(unittest.TestCase):
     self.assertEqual([is_boss_encounter(n) for n in (1, 2, 3, 4)], [False] * 3 + [True])
 
 
-class TestBossesActTwice(unittest.TestCase):
+class TestEnemiesThatActTwice(unittest.TestCase):
 
   def test_a_boss_plans_two_actions_a_round(self):
     for seed in range(20):
@@ -105,6 +108,13 @@ class TestBossesActTwice(unittest.TestCase):
     log = [r.description for r in combat.resolve_round()]
 
     self.assertGreaterEqual(sum(line.startswith("Edwin VanCleef") for line in log), 2)
+
+  def test_a_boss_plans_one_action_by_default(self):
+    spawned = EDWIN_VANCLEEF.clone()
+    spawned.behavior = RandomBehavior(random.Random(0))
+    combat = Combat([hero("A"), hero("B")], [spawned])
+
+    self.assertEqual(len(combat.plan_enemy_actions()), 1)
 
   def test_heroes_still_get_only_one_action(self):
     braeks = BRAEKS.clone()

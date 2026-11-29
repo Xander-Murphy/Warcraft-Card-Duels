@@ -39,4 +39,4 @@ class Enemy(Character):
     self.actions_per_round = actions_per_round
 
   def is_boss(self):
-    return self.actions_per_round > 1
+    return self.character_class == "Boss"
