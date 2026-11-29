@@ -47,18 +47,58 @@ class TestFinishCombat(unittest.TestCase):
 
     self.assertIsNone(self.game.combat)
 
-  def test_the_party_carries_damage_cooldowns_and_deaths_into_the_next_fight(self):
-    koryne, genjo, braeks = self.game.party
-    koryne.take_damage(30)
+  def test_the_party_carries_cooldowns_and_deaths_into_the_next_fight(self):
+    _, genjo, braeks = self.game.party
     genjo.abilities[0].use()
     braeks.take_damage(10_000)
-    health_before = koryne.health
 
     self.game.finish_combat(True)
 
-    self.assertEqual(self.game.party[0].health, health_before)
     self.assertGreater(self.game.party[1].abilities[0].current_cooldown, 0)
     self.assertFalse(self.game.party[2].is_alive())
+
+  def test_survivors_recover_a_quarter_of_their_health_after_a_win(self):
+    koryne = self.game.party[0]
+    koryne.take_damage(60)  # 75 max, so 15 left after defense
+    hurt = koryne.health
+
+    self.game.finish_combat(True)
+
+    self.assertEqual(koryne.health, hurt + round(75 * 0.25))
+    self.assertEqual(self.game.last_recovery["Koryne"], round(75 * 0.25))
+
+  def test_recovery_never_goes_past_max_health(self):
+    scratched = self.game.party[1]
+    scratched.take_damage(5)
+
+    self.game.finish_combat(True)
+
+    self.assertEqual(scratched.health, scratched.max_health)
+
+  def test_defeated_heroes_do_not_recover(self):
+    braeks = self.game.party[2]
+    braeks.take_damage(10_000)
+
+    self.game.finish_combat(True)
+
+    self.assertFalse(braeks.is_alive())
+    self.assertNotIn("Braeks", self.game.last_recovery)
+
+  def test_no_recovery_after_a_loss_or_the_final_win(self):
+    koryne = self.game.party[0]
+    koryne.take_damage(30)
+    hurt = koryne.health
+
+    self.game.finish_combat(False)
+    self.assertEqual(koryne.health, hurt)
+
+    self.game.start_run()
+    koryne = self.game.party[0]
+    koryne.take_damage(30)
+    hurt = koryne.health
+    self.game.current_encounter = self.game.total_encounters - 1
+    self.game.finish_combat(True)
+    self.assertEqual(koryne.health, hurt)
 
   def test_starting_a_new_run_resets_progress_and_heals_the_party(self):
     self.game.finish_combat(True)

@@ -65,6 +65,19 @@ class TestDungeonScreen(PartyStatusTestCase):
     self.assertIn("Scatter - HP 95/95", shown)
     self.assertIn("Braeks - Defeated", shown)
 
+  def test_mentions_the_recovery_after_a_win(self):
+    self.game.last_recovery = {"Koryne": 19}
+
+    self.assertIn("Your party recovered 25% health", self.drawn_text(DungeonScreen()))
+
+  def test_says_nothing_about_recovery_before_the_first_fight(self):
+    self.game.current_encounter = 0
+    self.game.last_recovery = {}
+
+    shown = self.drawn_text(DungeonScreen())
+
+    self.assertFalse(any("recovered" in text for text in shown))
+
   def test_no_longer_promises_a_boss(self):
     shown = self.drawn_text(DungeonScreen())
 

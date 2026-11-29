@@ -1,10 +1,11 @@
 import pygame
 
 from states import GameState
-from lib.colors import WHITE, GOLD, GRAY, RED
+from lib.colors import WHITE, GOLD, GRAY, GREEN, RED
 from .base import Screen
 from .widgets import draw_status_lines, draw_text
 from encounters import BOSSES, generate_encounter, is_boss_encounter
+from lib.balance import RECOVERY_BETWEEN_FIGHTS
 
 
 class DungeonScreen(Screen):
@@ -35,6 +36,14 @@ class DungeonScreen(Screen):
     # Damage carries over between fights, so show where the party stands
     draw_text(screen, info_font, "Your Party", GRAY, (500, 230))
     draw_status_lines(screen, text_font, game.party, top=270, spacing=45)
+
+    # After a win, say that the survivors caught their breath
+    if game.current_encounter > 0 and game.last_recovery:
+      percent = round(RECOVERY_BETWEEN_FIGHTS * 100)
+      draw_text(
+        screen, info_font, f"Your party recovered {percent}% health",
+        GREEN, (500, 405)
+      )
 
     if boss_next and game.selected_dungeon in BOSSES:
       boss = BOSSES[game.selected_dungeon]

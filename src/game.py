@@ -12,6 +12,7 @@ from screens.combat import CombatScreen
 from screens.end_screens import GameOverScreen, GameWonScreen
 from combat import Combat
 from encounters import BOSS_ENCOUNTER
+from lib.balance import RECOVERY_BETWEEN_FIGHTS
 
 
 class Game:
@@ -53,6 +54,8 @@ class Game:
     self.party = [hero.clone() for hero in self.selected_heroes]
     self.current_encounter = 0
     self.current_enemies = []
+    self.last_recovery = {}
+    self.last_recovery = {}  # hero name -> health recovered after the last fight
 
   def start_combat(self):
     """Begin a fight between the party and the current encounter's enemies."""
@@ -66,8 +69,8 @@ class Game:
 
     A loss ends the run. A win counts the encounter as cleared: the dungeon is
     won once the last encounter is cleared, otherwise the party goes back to
-    the dungeon for the next one. The party is not touched, so health,
-    cooldowns and effects carry over into the next fight.
+    the dungeon for the next one, where surviving heroes recover part of
+    their health. Cooldowns and effects carry over into the next fight.
     """
     self.end_combat()
 
@@ -80,7 +83,16 @@ class Game:
     if self.current_encounter >= self.total_encounters:
       self.state = GameState.GAME_WON
     else:
+      self.recover_party()
       self.state = GameState.DUNGEON
+
+  def recover_party(self):
+    """Surviving heroes regain part of their max health between fights."""
+    self.last_recovery = {
+      hero.name: hero.heal(round(hero.max_health * RECOVERY_BETWEEN_FIGHTS))
+      for hero in self.party
+      if hero.is_alive()
+    }
 
   def handle_events(self):
     for event in pygame.event.get():
