@@ -25,7 +25,12 @@ def play_boss(dungeon, party, seed):
   rng = random.Random(seed)
   heroes = [hero.clone() for hero in party]
   combat = Combat(heroes, generate_encounter(dungeon, 4))
+  play_out(combat, rng)
+  return combat
 
+
+def play_out(combat, rng):
+  """Play a fight to the end; returns True if the heroes won."""
   while not combat.is_over() and combat.round_number <= 60:
     for hero in combat.living_heroes():
       options = sorted(
@@ -51,7 +56,7 @@ def play_boss(dungeon, party, seed):
     combat.plan_enemy_actions()
     combat.resolve_round()
 
-  return combat
+  return combat.heroes_won()
 
 
 class TestBossBalance(unittest.TestCase):
@@ -141,3 +146,42 @@ class TestBossOnScreen(unittest.TestCase):
 
     self.assertEqual(intent.count(" -> "), 2)
     self.assertIn(" | ", intent)
+
+
+class TestDungeonDifficulty(unittest.TestCase):
+  """Full runs (three waves, then the boss) with damage carrying over."""
+
+  PARTIES = [
+    [KORYNE, GENJO, BRAEKS], [TORVALD, LIORA, VESK],
+    [SCATTER, TAMARU, TORVALD], [BRAEKS, LIORA, KORYNE],
+  ]
+
+  def clear_rate(self, dungeon):
+    won = runs = 0
+    for party in self.PARTIES:
+      for seed in range(10):
+        random.seed(seed)
+        rng = random.Random(seed)
+        game = Game(None)
+        game.selected_heroes = party
+        game.selected_dungeon = dungeon
+        game.start_run()
+        while game.state not in (GameState.GAME_WON, GameState.GAME_OVER):
+          game.current_enemies = generate_encounter(dungeon, game.current_encounter + 1)
+          game.start_combat()
+          game.finish_combat(play_out(game.combat, rng))
+        won += game.state is GameState.GAME_WON
+        runs += 1
+    return won / runs
+
+  def test_runs_get_harder_from_easy_to_hard(self):
+    rates = [
+      self.clear_rate(d)
+      for d in ("Ragefire Chasm", "Wailing Caverns", "The Deadmines")
+    ]
+
+    self.assertEqual(rates, sorted(rates, reverse=True))
+    # These simple simulated heroes clear about 90% / 72% / 47%; real players
+    # do better. The ceilings catch a change that makes a dungeon much easier.
+    self.assertLess(rates[1], 0.8)   # Wailing Caverns stays Medium
+    self.assertLess(rates[2], 0.55)  # The Deadmines stays Hard

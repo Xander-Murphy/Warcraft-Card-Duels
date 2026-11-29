@@ -34,7 +34,7 @@ DEVIATE_LASHER = Enemy("Deviate Lasher", "Physical", 44, 11, 0, 5, abilities=[LA
  
 DRUID_OF_THE_FANG = Enemy("Druid of the Fang", "Caster", 60, 15, 2, 6, abilities=[FANG_MOONFIRE, ENTANGLING_ROOTS])
  
-MUTANUS_THE_DEVOURER = Enemy("Mutanus the Devourer", "Boss", 300, 18, 4, 5, abilities=[DEVOUR, THUNDERCRACK, NARALEXS_NIGHTMARE])
+MUTANUS_THE_DEVOURER = Enemy("Mutanus the Devourer", "Boss", 390, 18, 4, 5, abilities=[DEVOUR, THUNDERCRACK, NARALEXS_NIGHTMARE])
  
 ### The Deadmines
  
@@ -52,4 +52,4 @@ DEFIAS_SQUALLSHAPER = Enemy("Defias Squallshaper", "Caster", 54, 21, 1, 7, abili
 DEFIAS_WIZARD = Enemy("Defias Wizard", "Caster", 52, 19, 1, 7, abilities=[FIREBALL, MANA_BURN])
 DEFIAS_EVOKER = Enemy("Defias Evoker", "Caster", 50, 18, 0, 7, abilities=[FIRE_BLAST, SHADOW_WORD_PAIN])
  
-EDWIN_VANCLEEF = Enemy("Edwin VanCleef", "Boss", 353, 21, 4, 6, abilities=[CLEAVE_THROUGH, BLADE_FLURRY, MORTAL_WOUND])
+EDWIN_VANCLEEF = Enemy("Edwin VanCleef", "Boss", 441, 21, 4, 6, abilities=[CLEAVE_THROUGH, BLADE_FLURRY, MORTAL_WOUND])

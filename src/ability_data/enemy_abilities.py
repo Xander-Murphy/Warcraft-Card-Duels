@@ -523,7 +523,7 @@ HUNGERING_BITE = Ability(
 DEVOUR = Ability(
   'Devour',
   'Bites down on one hero',
-  26,
+  34,
   2,
   TargetType.SINGLE_ENEMY,
   SpellSchool.PHYSICAL,
@@ -533,7 +533,7 @@ DEVOUR = Ability(
 THUNDERCRACK = Ability(
   'Thundercrack',
   'Shocks the whole party, slowing them',
-  11,
+  14,
   3,
   TargetType.ALL_ENEMIES,
   SpellSchool.NATURE,
@@ -543,7 +543,7 @@ THUNDERCRACK = Ability(
 NARALEXS_NIGHTMARE = Ability(
   "Naralex's Nightmare",
   'Fills one hero with nightmares that hurt over time',
-  8,
+  10,
   3,
   TargetType.SINGLE_ENEMY,
   SpellSchool.SHADOW,
