@@ -3,10 +3,14 @@ import pygame
 from states import GameState
 from lib.colors import WHITE, GOLD
 from .base import Screen
+from .widgets import draw_text
 
 
 class MainMenuScreen(Screen):
+  OPTIONS = ("Start Game", "Quit Game")
+
   def __init__(self):
+    super().__init__()
     self.menu_selection = 0  # 0 = Start Game, 1 = Quit Game
 
   def handle_input(self, event, game):
@@ -28,22 +32,25 @@ class MainMenuScreen(Screen):
     elif self.menu_selection == 1:
       game.running = False
 
+  def _choose(self, index, game):
+    self.menu_selection = index
+    self._confirm_selection(game)
+
+  def _hover(self, index):
+    self.menu_selection = index
+
   def draw(self, screen, game):
+    self.begin_regions()
     title_font = pygame.font.Font(None, 72)
     button_font = pygame.font.Font(None, 42)
 
-    title = title_font.render("Warcraft Card Duels", True, WHITE)
+    draw_text(screen, title_font, "Warcraft Card Duels", WHITE, (500, 150))
 
-    start_color = GOLD if self.menu_selection == 0 else WHITE
-    quit_color = GOLD if self.menu_selection == 1 else WHITE
-
-    start_text = button_font.render("Start Game", True, start_color)
-    quit_text = button_font.render("Quit Game", True, quit_color)
-
-    title_rect = title.get_rect(center=(500, 150))
-    start_rect = start_text.get_rect(center=(500, 350))
-    quit_rect = quit_text.get_rect(center=(500, 450))
-
-    screen.blit(title, title_rect)
-    screen.blit(start_text, start_rect)
-    screen.blit(quit_text, quit_rect)
+    for index, label in enumerate(self.OPTIONS):
+      color = GOLD if index == self.menu_selection else WHITE
+      rect = draw_text(screen, button_font, label, color, (500, 350 + index * 100))
+      self.add_region(
+        rect.inflate(40, 20),
+        lambda game, index=index: self._choose(index, game),
+        lambda game, index=index: self._hover(index),
+      )

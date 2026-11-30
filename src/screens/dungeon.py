@@ -11,15 +11,22 @@ from lib.balance import RECOVERY_BETWEEN_FIGHTS
 class DungeonScreen(Screen):
   def handle_input(self, event, game):
     if event.key == pygame.K_RETURN:
-      game.current_enemies = generate_encounter(
-        game.selected_dungeon, game.current_encounter + 1
-      )
-      game.state = GameState.ENCOUNTER
+      self._begin(game)
 
     elif event.key == pygame.K_ESCAPE:
-      game.state = GameState.DUNGEON_SELECTION
+      self._back(game)
+
+  def _begin(self, game):
+    game.current_enemies = generate_encounter(
+      game.selected_dungeon, game.current_encounter + 1
+    )
+    game.state = GameState.ENCOUNTER
+
+  def _back(self, game):
+    game.state = GameState.DUNGEON_SELECTION
 
   def draw(self, screen, game):
+    self.begin_regions()
     title_font = pygame.font.Font(None, 64)
     text_font = pygame.font.Font(None, 36)
     info_font = pygame.font.Font(None, 28)
@@ -59,6 +66,9 @@ class DungeonScreen(Screen):
       draw_text(
         screen, text_font, "A group of enemies awaits...", WHITE, (500, 480)
       )
+    self.back_button(screen, info_font, self._back)
+    self.button(screen, info_font, "Begin Encounter", (500, 560), self._begin)
+
     draw_text(
-      screen, info_font, "Enter: Begin Encounter | Escape: Back", GRAY, (500, 620)
+      screen, info_font, "Enter: Begin Encounter | Escape: Back", GRAY, (500, 630)
     )

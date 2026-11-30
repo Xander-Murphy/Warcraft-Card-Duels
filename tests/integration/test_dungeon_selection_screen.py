@@ -37,6 +37,9 @@ class TestDungeonSelectionTiers(unittest.TestCase):
         shown.append(text)
         return self.font.render(text, *args)
 
+      def __getattr__(self, name):
+        return getattr(self.font, name)
+
     with mock.patch("pygame.font.Font", RecordingFont):
       DungeonSelectionScreen().draw(self.surface, game)
 

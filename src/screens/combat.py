@@ -19,6 +19,7 @@ class CombatScreen(Screen):
   """
 
   def __init__(self):
+    super().__init__()
     self.controller = None
 
   def _controller_for(self, game):

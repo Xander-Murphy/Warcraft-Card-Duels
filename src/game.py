@@ -21,6 +21,7 @@ class Game:
     self.screen = screen
     self.running = True
     self.state = GameState.MAIN_MENU
+    self.drawn_state = None  # the state shown by the last draw()
 
     # shared game data — not tied to any one screen
     self.available_heroes = [
@@ -122,11 +123,32 @@ class Game:
         if current_screen:
           current_screen.handle_input(event, self)
 
+      else:
+        self.handle_mouse(event)
+
+  def handle_mouse(self, event):
+    """Send mouse movement and clicks to the current screen.
+
+    Clickable regions are recorded while a screen draws, so a screen that
+    hasn't been drawn since the state changed ignores the mouse until it is.
+    """
+    current_screen = self.screens.get(self.state)
+    if current_screen is None or self.drawn_state is not self.state:
+      return
+
+    if event.type == pygame.MOUSEMOTION:
+      current_screen.handle_hover(event.pos, self)
+    elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+      current_screen.handle_click(event.pos, self)
+    elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
+      current_screen.handle_right_click(event.pos, self)
+
   def update(self):
     pass
 
   def draw(self):
     self.screen.fill(BACKGROUND)
+    self.drawn_state = self.state
 
     current_screen = self.screens.get(self.state)
     if current_screen:
