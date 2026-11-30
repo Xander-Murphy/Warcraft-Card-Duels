@@ -28,7 +28,5 @@ pagination: true
 ---
 Burndown Rate
 - 3/3 features complete
-- 0/3 features in progress
 
 - 13/13 requirements complete
-- 0/13 requirements in progress
