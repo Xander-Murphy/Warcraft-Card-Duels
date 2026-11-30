@@ -8,7 +8,8 @@ from .base import Screen
 
 LOG_LINES = 6  # how many lines of the last round's results to show
 ABILITY_ROW_WIDTH = 950  # the ability row's slots share this much of the screen
-EFFECT_GAP = 16  # horizontal space between two status effects on one row
+EFFECT_GAP = 16
+CHARACTER_BOX = (220, 100)  # clickable area around each hero and enemy  # horizontal space between two status effects on one row
 
 
 class CombatScreen(Screen):
@@ -49,6 +50,15 @@ class CombatScreen(Screen):
       case pygame.K_RETURN:
         self._handle_enter(controller, game)
 
+  def handle_right_click(self, pos, game):
+    """Right click backs out of a choice, like Escape."""
+    controller = self._controller_for(game)
+    if controller is None:
+      return False
+
+    controller.cancel()
+    return True
+
   def _handle_enter(self, controller, game):
     if not controller.is_over:
       controller.resolve_round()
@@ -79,6 +89,7 @@ class CombatScreen(Screen):
     screen.blit(rendered, rendered.get_rect(center=center))
 
   def draw(self, screen, game):
+    self.begin_regions()
     controller = self._controller_for(game)
 
     if controller is None:
@@ -98,6 +109,7 @@ class CombatScreen(Screen):
     self._draw_heroes(screen, fonts, controller)
     self._draw_abilities(screen, fonts, controller)
     self._draw_prompts(screen, fonts, controller)
+    self._draw_round_button(screen, fonts, controller, game)
 
   def _draw_header(self, screen, fonts, controller, game):
     self._text(
@@ -125,6 +137,7 @@ class CombatScreen(Screen):
     target = controller.highlighted_target()
 
     for enemy, x in zip(enemies, self._get_positions(len(enemies))):
+      self._add_character_region(controller, enemy, (x, 145))
       self._draw_effects(screen, fonts["effect"], controller, enemy, (x, 106))
       self._text(
         screen, fonts["name"], enemy.name,
@@ -166,6 +179,7 @@ class CombatScreen(Screen):
       else:
         highlighted = index == controller.hero_index and not controller.is_over
 
+      self._add_character_region(controller, hero, (x, 484))
       self._draw_effects(screen, fonts["effect"], controller, hero, (x, 446))
       self._text(
         screen, fonts["name"], hero.name,
@@ -201,6 +215,28 @@ class CombatScreen(Screen):
       screen.blit(text, text.get_rect(midleft=(left, y)))
       left += text.get_width() + EFFECT_GAP
 
+  def _add_character_region(self, controller, character, center):
+    rect = pygame.Rect(0, 0, *CHARACTER_BOX)
+    rect.center = center
+    self.add_region(
+      rect,
+      lambda game: controller.click_character(character),
+      lambda game: controller.hover_character(character),
+    )
+
+  def _draw_round_button(self, screen, fonts, controller, game):
+    """End Round once every hero is ready, and Continue once it's over."""
+    if controller.is_over:
+      self.button(
+        screen, fonts["info"], "Continue", (500, 600),
+        lambda game: self._handle_enter(controller, game),
+      )
+    elif isinstance(controller.state, HeroSelection) and controller.can_resolve:
+      self.button(
+        screen, fonts["info"], "End Round", (880, 635),
+        lambda game: controller.resolve_round(),
+      )
+
   def _ability_label(self, controller, ability):
     if controller.is_usable(ability):
       return ability.name
@@ -230,6 +266,13 @@ class CombatScreen(Screen):
         screen, fonts["info"], self._ability_label(controller, ability),
         color, (x, 565)
       )
+      slot = self._ability_positions(len(abilities))
+      width = slot[1] - slot[0] - 10 if len(slot) > 1 else 240
+      self.add_region(
+        pygame.Rect(x - width / 2, 550, width, 30),
+        lambda game, index=index: controller.click_ability(index),
+        lambda game, index=index: controller.hover_ability(index),
+      )
 
     if isinstance(controller.state, AbilitySelection):
       self._text(
@@ -257,7 +300,8 @@ class CombatScreen(Screen):
       )
     elif isinstance(state, HeroSelection):
       self._text(
-        screen, fonts["info"], "Everyone is ready: press Enter", GOLD, (500, 635)
+        screen, fonts["info"], "Everyone is ready: press Enter or click End Round",
+        GOLD, (500, 635)
       )
 
     self._text(screen, fonts["info"], state.hint, GRAY, (500, 675))

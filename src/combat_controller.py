@@ -217,6 +217,61 @@ class CombatController:
 
     return True
 
+  # --- Pointing (mouse) ----------------------------------------------------
+  # The mouse points straight at things instead of moving a cursor. Hovering
+  # moves the cursor to what is under the mouse; clicking also picks it.
+  # These only ever set the same cursors and states the keyboard uses.
+
+  def hover_character(self, character):
+    """Move the matching cursor onto a hovered hero or target."""
+    if isinstance(self.state, TargetSelection):
+      self._point_at_target(character)
+    elif isinstance(self.state, HeroSelection):
+      self._point_at_hero(character)
+
+  def click_character(self, character):
+    """Pick a target, or open a hero's abilities. Returns True if it did."""
+    if isinstance(self.state, TargetSelection):
+      if not self._point_at_target(character):
+        return False
+      self.confirm_target()
+      return True
+
+    if self.is_over or not self._point_at_hero(character):
+      return False
+
+    self.ability_index = 0
+    self.state = AbilitySelection(self)
+    return True
+
+  def hover_ability(self, index):
+    if isinstance(self.state, AbilitySelection):
+      self.ability_index = index % len(self.selectable_abilities)
+
+  def click_ability(self, index):
+    """Choose the selected hero's ability at `index` (from any step)."""
+    if self.is_over:
+      return
+
+    self.ability_index = index % len(self.selectable_abilities)
+    self.state = AbilitySelection(self)
+    self.choose_ability()
+
+  def _point_at_hero(self, character):
+    heroes = self.combat.heroes
+    for index, hero in enumerate(heroes):
+      if hero is character and hero.is_alive():
+        self.hero_index = index
+        return True
+    return False
+
+  def _point_at_target(self, character):
+    for index, candidate in enumerate(self.target_candidates()):
+      if candidate is character:
+        self.target_index = index
+        return True
+    return False
+
   # --- Used by the selection states ---------------------------------------
 
   def move_hero(self, step):

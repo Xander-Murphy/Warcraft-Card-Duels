@@ -67,7 +67,7 @@ class Screen:
   def is_hovered(self, rect):
     return self.mouse_pos is not None and pygame.Rect(rect).collidepoint(self.mouse_pos)
 
-  def handle_click(self, pos, game):
+  def handle_click(self, pos, game) -> bool:
     """Left click: run the action under the mouse. Returns True if one ran."""
     region = self.region_at(pos)
     if region is None:
@@ -76,7 +76,7 @@ class Screen:
     region.on_click(game)
     return True
 
-  def handle_right_click(self, pos, game):
+  def handle_right_click(self, pos, game) -> bool:
     """Right click; screens that support going back override this."""
     return False
 

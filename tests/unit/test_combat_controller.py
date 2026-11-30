@@ -527,3 +527,88 @@ class TestStatusLabels(unittest.TestCase):
 
 if __name__ == "__main__":
   unittest.main()
+
+
+class TestPointing(unittest.TestCase):
+  """The mouse points straight at heroes, abilities and targets."""
+
+  def test_hovering_a_hero_moves_the_hero_cursor(self):
+    controller, heroes, _ = make_controller()
+
+    controller.hover_character(heroes[2])
+
+    self.assertEqual(controller.hero_index, 2)
+
+  def test_hovering_a_defeated_hero_does_nothing(self):
+    controller, heroes, _ = make_controller()
+    heroes[1].take_damage(10_000)
+
+    controller.hover_character(heroes[1])
+
+    self.assertEqual(controller.hero_index, 0)
+
+  def test_clicking_a_hero_opens_their_abilities(self):
+    controller, heroes, _ = make_controller()
+
+    self.assertTrue(controller.click_character(heroes[1]))
+
+    self.assertIsInstance(controller.state, AbilitySelection)
+    self.assertIs(controller.selected_hero, heroes[1])
+
+  def test_clicking_an_enemy_outside_target_selection_does_nothing(self):
+    controller, _, enemies = make_controller()
+
+    self.assertFalse(controller.click_character(enemies[0]))
+    self.assertIsInstance(controller.state, HeroSelection)
+
+  def test_hovering_an_ability_only_moves_the_cursor_while_choosing(self):
+    controller, _, _ = make_controller()
+
+    controller.hover_ability(2)
+    self.assertEqual(controller.ability_index, 0)  # still choosing a hero
+
+    controller.confirm()
+    controller.hover_ability(2)
+    self.assertEqual(controller.ability_index, 2)
+
+  def test_clicking_a_single_target_ability_then_an_enemy_queues_it(self):
+    controller, heroes, enemies = make_controller()
+    controller.click_character(heroes[0])
+
+    controller.click_ability(BLAST)
+    self.assertIsInstance(controller.state, TargetSelection)
+
+    controller.hover_character(enemies[2])
+    self.assertIs(controller.highlighted_target(), enemies[2])
+    self.assertTrue(controller.click_character(enemies[2]))
+
+    action = action_of(controller, heroes[0])
+    self.assertIs(action.ability, heroes[0].abilities[BLAST])
+    self.assertEqual(action.targets, [enemies[2]])
+
+  def test_clicking_a_self_ability_queues_it_straight_away(self):
+    controller, heroes, _ = make_controller()
+    controller.click_character(heroes[0])
+
+    controller.click_ability(BARRIER)
+
+    self.assertEqual(action_of(controller, heroes[0]).targets, [heroes[0]])
+
+  def test_clicking_someone_who_is_not_a_valid_target_does_nothing(self):
+    controller, heroes, enemies = make_controller()
+    controller.click_character(heroes[0])
+    controller.click_ability(BLAST)
+    enemies[1].take_damage(10_000)
+
+    self.assertFalse(controller.click_character(enemies[1]))
+    self.assertFalse(controller.click_character(heroes[1]))
+    self.assertIsInstance(controller.state, TargetSelection)
+
+  def test_clicking_an_ability_on_cooldown_does_not_queue_it(self):
+    controller, heroes, _ = make_controller()
+    heroes[0].abilities[BARRIER].use()
+    controller.click_character(heroes[0])
+
+    controller.click_ability(BARRIER)
+
+    self.assertIsNone(controller.combat.action_for(heroes[0]))
