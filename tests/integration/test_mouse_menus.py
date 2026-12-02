@@ -182,3 +182,22 @@ class TestStaleClicks(MouseTestCase):
     )
 
     self.assertEqual(self.game.state, GameState.TEAM_SELECTION)
+
+
+class TestMainLoop(MouseTestCase):
+
+  def test_the_loop_runs_frames_until_the_game_stops(self):
+    # The loop is async so it can also run in a web browser (pygbag)
+    import asyncio
+
+    frames = []
+
+    def update():
+      frames.append(self.game.state)
+      if len(frames) == 3:
+        self.game.running = False
+
+    self.game.update = update
+    asyncio.run(self.game.run())
+
+    self.assertEqual(len(frames), 3)

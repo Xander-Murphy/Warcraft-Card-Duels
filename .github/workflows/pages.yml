@@ -1,0 +1,63 @@
+# Builds the project website and publishes it with GitHub Pages.
+#
+# One-time setup on GitHub: Settings -> Pages -> Source: "GitHub Actions".
+# After that, every push to main rebuilds the site at
+# https://xander-murphy.github.io/Warcraft-Card-Duels/
+
+name: Website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the tests
+        run: |
+          pip install pygame pytest
+          cd src && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python -m pytest ../tests -q
+
+      - name: Build the game for the browser
+        run: |
+          pip install pygbag==0.9.2
+          python -m pygbag --build --app_name warcraft-card-duels --title "Warcraft Card Duels" src
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/play
+          cp -r site/. _site/
+          cp -r src/build/web/. _site/play/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

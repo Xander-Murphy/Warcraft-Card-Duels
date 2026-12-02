@@ -1,3 +1,5 @@
+import asyncio
+
 import pygame
 
 from states import GameState
@@ -154,7 +156,9 @@ class Game:
     if current_screen:
       current_screen.draw(self.screen, self)
 
-  def run(self):
+  async def run(self):
+    """The main loop. It's async so it also runs in a web browser: each
+    frame awaits once, which hands control back to the browser."""
     clock = pygame.time.Clock()
 
     while self.running:
@@ -164,3 +168,4 @@ class Game:
 
       pygame.display.flip()
       clock.tick(60)
+      await asyncio.sleep(0)

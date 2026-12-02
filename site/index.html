@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warcraft Card Duels</title>
+  <meta name="description" content="A turn-based RPG in Python and pygame: build a team of three heroes, fight through enemy waves and defeat the dungeon boss.">
+  <style>
+    :root {
+      --bg: #1e1e1e;
+      --panel: #282828;
+      --line: #3a3a3a;
+      --text: #f2f2f2;
+      --muted: #a8a8a8;
+      --gold: #ffd200;
+      --green: #3cdc5a;
+      --red: #e05050;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    a { color: var(--gold); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    header.hero { padding: 72px 0 40px; text-align: center; }
+    .eyebrow { color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-size: 13px; margin: 0 0 12px; }
+    h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1.05; margin: 0 0 16px; }
+    h1 span { color: var(--gold); }
+    .lede { color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 19px; }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 8px;
+      border: 2px solid var(--gold); text-decoration: none; font-weight: 600;
+    }
+    .btn.primary { background: var(--gold); color: #1e1e1e; }
+    .btn.secondary { color: var(--gold); }
+    .btn:hover, .btn:focus-visible { filter: brightness(1.12); outline: none; }
+    .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+    .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .showcase { margin: 8px auto 64px; max-width: 900px; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 30px; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; color: var(--gold); }
+    .card p, .card ul { margin: 0; color: var(--muted); }
+    .card ul { padding-left: 18px; }
+
+    .split { display: grid; gap: 28px; grid-template-columns: 1fr 1fr; align-items: center; }
+    .split + .split { margin-top: 40px; }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+
+    .heroes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .heroes .card { padding: 14px 16px; }
+    .heroes strong { display: block; font-size: 18px; }
+    .heroes span { color: var(--muted); font-size: 15px; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+    .tier-easy { color: var(--green); }
+    .tier-medium { color: var(--gold); }
+    .tier-hard { color: var(--red); }
+    .table-scroll { overflow-x: auto; }
+
+    kbd {
+      background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px;
+      border-radius: 5px; padding: 1px 7px; font-size: 14px; font-family: inherit;
+    }
+    pre {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+      padding: 14px 16px; overflow-x: auto; font-size: 15px;
+    }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ASE 420 Individual Project · Xander Murphy</p>
+      <h1>Warcraft <span>Card Duels</span></h1>
+      <p class="lede">A turn-based RPG built in Python and pygame. Pick three heroes, fight through waves of enemies, and take down the boss at the bottom of the dungeon.</p>
+      <div class="actions">
+        <a class="btn primary" href="play/">Play in your browser</a>
+        <a class="btn secondary" href="https://github.com/Xander-Murphy/Warcraft-Card-Duels">View on GitHub</a>
+      </div>
+      <p class="note">The browser version takes a few seconds to load the first time. Click the game once it appears to start.</p>
+    </div>
+  </header>
+
+  <div class="wrap showcase">
+    <img class="shot" src="images/final-combat.png" alt="A fight in The Deadmines: three heroes face three Defias enemies, with status effects, enemy intents and the round log shown" width="1000" height="700">
+  </div>
+
+  <main class="wrap">
+    <section id="features">
+      <h2>Features</h2>
+      <p class="sub">Three core features, all thirteen requirements complete.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Heroes &amp; Team</h3>
+          <p>Eight heroes, each with their own class, specialization, stats and three to four unique abilities. Build a team of three.</p>
+        </div>
+        <div class="card">
+          <h3>Combat</h3>
+          <p>Turn order by speed and priority. Damage, healing, damage over time, buffs, debuffs, immunities and cleansing, with enemy intents shown before you choose.</p>
+        </div>
+        <div class="card">
+          <h3>Encounters &amp; Progression</h3>
+          <p>Three waves of two to three enemies that grow stronger, then a boss. Four enemy behaviors, and heroes recover between fights.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="heroes">
+      <div class="split">
+        <div>
+          <h2>Choose your team</h2>
+          <p class="sub">Highlight a hero to see their stats, resistances and abilities before you pick.</p>
+          <div class="heroes">
+            <div class="card"><strong>Koryne</strong><span>Arcane Mage</span></div>
+            <div class="card"><strong>Genjo</strong><span>Subtlety Rogue</span></div>
+            <div class="card"><strong>Scatter</strong><span>Survival Hunter</span></div>
+            <div class="card"><strong>Braeks</strong><span>Fury Warrior</span></div>
+            <div class="card"><strong>Liora</strong><span>Holy Priest</span></div>
+            <div class="card"><strong>Torvald</strong><span>Protection Paladin</span></div>
+            <div class="card"><strong>Vesk</strong><span>Affliction Warlock</span></div>
+            <div class="card"><strong>Tamaru</strong><span>Elemental Shaman</span></div>
+          </div>
+        </div>
+        <img class="shot" src="images/final-team.png" alt="The team selection screen with Vesk's stats and abilities shown" width="1000" height="700" loading="lazy">
+      </div>
+    </section>
+
+    <section id="dungeons">
+      <div class="split">
+        <img class="shot" src="images/final-boss.png" alt="A boss fight against Mutanus the Devourer in Wailing Caverns" width="1000" height="700" loading="lazy">
+        <div>
+          <h2>Three dungeons, three bosses</h2>
+          <p class="sub">Each run is three waves of enemies, then the boss alone. Survivors recover 30% health after every win, and fallen heroes get back up before the boss.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Dungeon</th><th>Difficulty</th><th>Boss</th></tr></thead>
+              <tbody>
+                <tr><td>Ragefire Chasm</td><td class="tier-easy">Easy</td><td>Taragaman the Hungerer</td></tr>
+                <tr><td>Wailing Caverns</td><td class="tier-medium">Medium</td><td>Mutanus the Devourer</td></tr>
+                <tr><td>The Deadmines</td><td class="tier-hard">Hard</td><td>Edwin VanCleef</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-to-play">
+      <h2>How to play</h2>
+      <p class="sub">Everything works with the keyboard or the mouse.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Keyboard</h3>
+          <ul>
+            <li><kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>: move</li>
+            <li><kbd>Space</kbd>: select or choose</li>
+            <li><kbd>Enter</kbd>: confirm or end the round</li>
+            <li><kbd>Esc</kbd>: go back</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Mouse</h3>
+          <ul>
+            <li>Hover to highlight</li>
+            <li>Click a hero, then an ability, then a target</li>
+            <li>Click <strong>End Round</strong> once everyone has orders</li>
+            <li>Right-click to go back</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>A round of combat</h3>
+          <ul>
+            <li>Enemies show what they plan to do</li>
+            <li>Give each living hero one action</li>
+            <li>Everyone acts in speed order</li>
+            <li>Status effects tick at the end of the round</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="run-locally">
+      <h2>Run it on your computer</h2>
+      <p class="sub">Requires Python and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+      <pre><code>git clone https://github.com/Xander-Murphy/Warcraft-Card-Duels.git
+cd Warcraft-Card-Duels
+uv run src/main.py</code></pre>
+      <p class="sub">Run the tests from the <code>src</code> folder:</p>
+      <pre><code>cd src
+uv run --with pytest python -m pytest ../tests</code></pre>
+    </section>
+
+    <section id="docs">
+      <h2>Project documents</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Planning</h3>
+          <ul>
+            <li><a href="https://github.com/Xander-Murphy/Warcraft-Card-Duels/blob/main/docs/PPP.md">Project plan (PPP)</a></li>
+            <li><a href="https://github.com/Xander-Murphy/Warcraft-Card-Duels/blob/main/docs/Architecture.md">Architecture</a></li>
+            <li><a href="https://github.com/Xander-Murphy/Warcraft-Card-Duels/blob/main/docs/Business.md">Business case</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Using the game</h3>
+          <ul>
+            <li><a href="https://github.com/Xander-Murphy/Warcraft-Card-Duels/blob/main/docs/UserManual.md">User manual</a></li>
+            <li><a href="https://github.com/Xander-Murphy/Warcraft-Card-Duels/tree/main/docs/weekly-reports">Weekly reports</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Presentations</h3>
+          <ul>
+            <li><a href="https://github.com/Xander-Murphy/Warcraft-Card-Duels/blob/main/docs/FinalPresentation.pdf">Final presentation (PDF)</a></li>
+            <li><a href="https://github.com/Xander-Murphy/Warcraft-Card-Duels/blob/main/docs/presentations/S1P.pdf">Sprint 1 retrospective (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Warcraft Card Duels · Xander Murphy · ASE 420 · Built with Python and pygame.
+      A fan project; Warcraft is a trademark of Blizzard Entertainment.
+    </div>
+  </footer>
+</body>
+</html>
