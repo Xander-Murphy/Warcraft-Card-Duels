@@ -1,7 +1,24 @@
 # Warcraft-Card-Duels
 This is my individual project for ASE 420, ASE 330 and serves as a baseline for my Capstone project.
 
-Canvas page link (ASE420): https://nku.instructure.com/courses/91834/pages/individual-project-page-of-xander-murphy
+**Play it in your browser:** https://xander-murphy.github.io/Warcraft-Card-Duels/
+
+## Links
+
+| | |
+| --- | --- |
+| Website (GitHub Pages) | https://xander-murphy.github.io/Warcraft-Card-Duels/ |
+| Play in the browser | https://xander-murphy.github.io/Warcraft-Card-Duels/play/ |
+| Canvas project page (ASE 420) | https://nku.instructure.com/courses/91834/pages/individual-project-page-of-xander-murphy |
+| Source code | [`src/`](src/) |
+| Tests | [`tests/`](tests/): [unit](tests/unit/), [integration](tests/integration/), [acceptance](tests/acceptance/) |
+| User Manual | [Markdown](docs/UserManual.md) · [PDF](docs/UserManual.pdf) |
+| Architecture & Design | [Markdown](docs/Architecture.md) · [PDF](docs/Architecture.pdf) |
+| Project plan (PPP) | [Markdown](docs/presentations/PPP.md) · [PDF](docs/presentations/PPP.pdf) |
+| Business case | [Markdown](docs/Business.md) · [Presentation PDF](docs/presentations/BusinessPresentation.pdf) |
+| Presentations | [Sprint 1](docs/presentations/S1P.pdf) · [Final](docs/presentations/FinalPresentation.pdf) |
+| Weekly reports | [`docs/weekly-reports/`](docs/weekly-reports/) |
+| Website source | [`site/`](site/) · [deploy workflow](.github/workflows/pages.yml) |
 
 ## Project Description
 
@@ -13,7 +30,7 @@ Players want an engaging turn-based RPG experience with varied heroes, abilities
 
 ## Solution
 
-The game will allow players to:
+Players can:
 
 * Build a team of 3 heroes
 * Choose from a variety of heroes with different abilities
@@ -31,35 +48,34 @@ The game will allow players to:
 
 ### Requirements
 
-* Python
-* uv
-* Pygame
+* Python 3.13 or newer
+* [uv](https://docs.astral.sh/uv/) (installs pygame for you)
 
 ### Installation
 
-Clone the repository and navigate to the project directory:
+Clone the repository and move into it:
 
 ```bash
 git clone https://github.com/Xander-Murphy/Warcraft-Card-Duels
-cd <project-directory>
-```
-
-Create the virtual environment and install the project dependencies:
-
-```bash
-uv venv
-uv add pygame
+cd Warcraft-Card-Duels
 ```
 
 ### Running the Game
-
-Run the game with:
 
 ```bash
 uv run src/main.py
 ```
 
-> **Note:** The game is currently under development, so the final game entry point may change as the project develops.
+The first run installs pygame into a local virtual environment automatically.
+
+### Running the Tests
+
+From the `src` folder:
+
+```bash
+cd src
+uv run --with pytest python -m pytest ../tests
+```
 
 ## Current Plan
 
