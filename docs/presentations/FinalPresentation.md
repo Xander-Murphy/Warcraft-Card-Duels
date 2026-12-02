@@ -37,7 +37,7 @@ ASE 420
 
 <!-- _class: screenshot -->
 
-![bg right:52% fit](images/final-team.png)
+![bg right:52% fit](../images/final-team.png)
 
 ## Feature 1: Heroes & Team
 
@@ -50,7 +50,7 @@ ASE 420
 
 <!-- _class: screenshot -->
 
-![bg right:52% fit](images/final-combat.png)
+![bg right:52% fit](../images/final-combat.png)
 
 ## Feature 2: Combat
 
@@ -64,7 +64,7 @@ ASE 420
 
 <!-- _class: screenshot -->
 
-![bg right:52% fit](images/final-boss.png)
+![bg right:52% fit](../images/final-boss.png)
 
 ## Feature 3: Encounters & Progression
 
@@ -179,4 +179,4 @@ Changes: recovery between fights, a revive before the boss, single-action bosses
 
 ## Questions?
 
-![bg right:50% fit](images/final-cleared.png)
+![bg right:50% fit](../images/final-cleared.png)
