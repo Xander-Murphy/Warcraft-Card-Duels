@@ -10,6 +10,7 @@ This is my individual project for ASE 420, ASE 330 and serves as a baseline for 
 | Website (GitHub Pages) | https://xander-murphy.github.io/Warcraft-Card-Duels/ |
 | Play in the browser | https://xander-murphy.github.io/Warcraft-Card-Duels/play/ |
 | Canvas project page (ASE 420) | https://nku.instructure.com/courses/91834/pages/individual-project-page-of-xander-murphy |
+| Canvas progress page (ASE 420) | https://nku.instructure.com/courses/91834/pages/individual-project-progress-page-of-xander-murphy-in-ase420 |
 | Source code | [`src/`](src/) |
 | Tests | [`tests/`](tests/): [unit](tests/unit/), [integration](tests/integration/), [acceptance](tests/acceptance/) |
 | User Manual | [Markdown](docs/UserManual.md) · [PDF](docs/UserManual.pdf) |
